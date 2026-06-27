@@ -1,17 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PychaKebs — кебаб на огне</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div>
-        <p>asd</p>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Pycha<span>Kebs</span></div>
+      <nav>
+        <a href="#menu">Меню</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
     </div>
-    <div>
-        <p>qwe</p>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="container">
+      <h1>Кебаб, <em>который помнят</em></h1>
+      <p>Сочное мясо, хрустящий лаваш и соус по фирменному рецепту.</p>
+      <a href="#menu" class="btn btn-primary">Смотреть меню</a>
     </div>
+  </section>
+
+  <main>
+    <section id="menu">
+      <div class="container">
+        <h2>Меню</h2>
+        <!-- карточки товаров будут здесь -->
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="container">
+        <h2>Доставка</h2>
+        <!-- TODO: карточки доставки -->
+      </div>
+    </section>
+  </main>
+
+  <section id="contacts">
+    <div class="container">
+      <h2>Контакты</h2>
+      <p>ул. Флорианьска, 12, Краков</p>
+      <p><a href="tel:+48123456789">+48 123 456 789</a></p>
+      <p>Ежедневно: 11:00–23:00</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>Сделано с огнём и любовью к мясу.</span>
+      <span>© 2026 PychaKebs</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
