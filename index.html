@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PychaKebs — кебаб на огне</title>
+  <title>PychaKebs — кебаб на вогні</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -17,15 +17,15 @@
       <div class="brand">PychaKebs</div>
       <nav class="desktop-nav">
         <a href="#menu">Меню</a>
-        <a href="#delivery">Доставка</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#reviews">Відгуки</a>
+        <a href="#contacts">Контакти</a>
       </nav>
       <div class="topbar-right">
-        <button class="cart-btn" id="cart-toggle" aria-label="Корзина">
+        <button class="cart-btn" id="cart-toggle" aria-label="Кошик">
           🛒
           <span class="cart-badge" id="cart-badge">0</span>
         </button>
-        <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <button class="hamburger" id="hamburger" aria-label="Відкрити меню" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -34,16 +34,17 @@
     </div>
     <nav class="mobile-nav" id="mobile-nav">
       <a href="#menu">Меню</a>
-      <a href="#delivery">Доставка</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#contacts">Контакти</a>
     </nav>
   </header>
 
-  <section class="hero" id="hero">
-    <div class="container">
-      <h1>Кебаб, <em>который помнят</em></h1>
-      <p>Сочное мясо, хрустящий лаваш и соус по фирменному рецепту.</p>
-      <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+  <section class="hero" id="hero" style="background-image: url('images/kebab.jpg')">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <h1>Кебаб, <em>який памʼятають</em></h1>
+      <p>Соковите мʼясо, хрусткий лаваш і соус за фірмовим рецептом.</p>
+      <a href="#menu" class="btn btn-primary">Дивитися меню</a>
     </div>
   </section>
 
@@ -53,84 +54,99 @@
         <h2 class="mb-4">Меню</h2>
         <div class="scroll-wrapper">
           <button class="scroll-btn scroll-btn--prev" id="prev" aria-label="Назад">&#8592;</button>
-          <button class="scroll-btn scroll-btn--next" id="next" aria-label="Вперёд">&#8594;</button>
+          <button class="scroll-btn scroll-btn--next" id="next" aria-label="Вперед">&#8594;</button>
           <div class="scroll-lane d-flex gap-3 pb-2" id="scroll-lane"></div>
         </div>
       </div>
     </section>
 
-    <section id="delivery">
+    <section id="reviews">
       <div class="container">
-        <h2>Доставка</h2>
+        <h2 class="mb-4">Відгуки</h2>
+
+        <form id="review-form" class="review-form">
+          <input type="text" name="name" placeholder="Ваше імʼя" required>
+          <textarea name="text" placeholder="Ваш відгук..." required></textarea>
+          <div class="review-form-bottom">
+            <div class="star-pick" id="star-pick">
+              <button type="button" data-val="1">★</button>
+              <button type="button" data-val="2">★</button>
+              <button type="button" data-val="3">★</button>
+              <button type="button" data-val="4">★</button>
+              <button type="button" data-val="5">★</button>
+            </div>
+            <button type="submit" class="btn btn-primary">Залишити відгук</button>
+          </div>
+        </form>
+
+        <div class="reviews-list" id="reviews-list"></div>
       </div>
     </section>
   </main>
 
   <section id="contacts">
     <div class="container">
-      <h2>Контакты</h2>
-      <p>ул. Флорианьска, 12, Краков</p>
+      <h2>Контакти</h2>
+      <p>вул. Флоріанська, 12, Краків</p>
       <p><a href="tel:+48123456789">+48 123 456 789</a></p>
-      <p>Ежедневно: 11:00–23:00</p>
+      <p>Щодня: 11:00–23:00</p>
     </div>
   </section>
 
   <footer>
     <div class="container">
-      <span>Сделано с огнём и любовью к мясу.</span>
+      <span>Зроблено з вогнем і любов'ю до мʼяса.</span>
       <span>© 2026 PychaKebs</span>
     </div>
   </footer>
 
-  <!-- корзина -->
+  <!-- кошик -->
   <div class="overlay" id="overlay"></div>
 
   <aside class="cart-drawer" id="cart-drawer">
     <div class="cart-header">
-      <h2>Корзина</h2>
+      <h2>Кошик</h2>
       <button class="cart-close" id="cart-close">✕</button>
     </div>
     <div class="cart-items" id="cart-items">
-      <p class="cart-empty">Пока пусто</p>
+      <p class="cart-empty">Поки порожньо</p>
     </div>
     <div class="cart-footer">
       <div class="cart-total">
-        Итого: <span id="cart-total">0,00 zł</span>
+        Разом: <span id="cart-total">0,00 ₴</span>
       </div>
-      <button class="btn btn-primary btn-block" id="checkout-btn" disabled>Оплатить</button>
+      <button class="btn btn-primary btn-block" id="checkout-btn" disabled>Оплатити</button>
     </div>
   </aside>
 
-  <!-- модалка оформления -->
+  <!-- модалка оформлення -->
   <div class="modal-wrap" id="order-modal">
     <div class="modal-box" id="order-box">
 
-      <!-- форма -->
       <div id="order-form-wrap">
         <div class="modal-head">
-          <h2>Оформление заказа</h2>
+          <h2>Оформлення замовлення</h2>
           <button class="cart-close" id="order-close">✕</button>
         </div>
         <div class="order-summary" id="order-summary"></div>
         <form id="order-form">
           <div class="field">
-            <label>Имя</label>
-            <input type="text" name="name" placeholder="Как вас зовут?" required>
+            <label>Імʼя</label>
+            <input type="text" name="name" placeholder="Як вас звати?" required>
           </div>
           <div class="field">
             <label>Телефон</label>
-            <input type="tel" name="phone" placeholder="+48 000 000 000" required>
+            <input type="tel" name="phone" placeholder="+380 000 000 000" required>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Подтвердить заказ</button>
+          <button type="submit" class="btn btn-primary btn-block">Підтвердити замовлення</button>
         </form>
       </div>
 
-      <!-- успех -->
       <div id="order-success" style="display:none;">
         <div class="success-icon">✅</div>
-        <h2>Заказ принят!</h2>
-        <p>Мы свяжемся с вами в ближайшие несколько минут для подтверждения и оплаты.</p>
-        <button class="btn btn-primary btn-block" id="success-close">Хорошо</button>
+        <h2>Замовлення прийнято!</h2>
+        <p>Ми звʼяжемося з вами найближчим часом для підтвердження та оплати.</p>
+        <button class="btn btn-primary btn-block" id="success-close">Добре</button>
       </div>
 
     </div>

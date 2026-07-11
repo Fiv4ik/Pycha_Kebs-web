@@ -126,7 +126,10 @@ img, svg { display: block; max-width: 100%; }
 .hero {
   background: var(--bg-dark);
   color: var(--paper);
-  padding: 60px 0;
+  padding: 0;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
 }
 
 .hero h1 {
@@ -295,7 +298,7 @@ footer .container {
   .desktop-nav { display: none; }
   .hamburger { display: flex; }
 
-  .hero { padding: 40px 0; }
+  .hero { min-height: 360px; }
   .hero h1 { font-size: 2.5rem; }
 
   section { padding: 36px 0; }
@@ -313,7 +316,7 @@ footer .container {
 @media (max-width: 480px) {
   .container { padding: 0 14px; }
 
-  .hero { padding: 28px 0; }
+  .hero { min-height: 280px; }
   .hero h1 { font-size: 2rem; }
   .hero p { font-size: 0.9rem; }
 
@@ -655,4 +658,134 @@ footer .container {
   font-size: 0.9rem;
   line-height: 1.5;
   max-width: 28ch;
+}
+
+/* форма отзыва */
+.review-form {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.review-form input,
+.review-form textarea {
+  border: 1px solid var(--line-light);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: var(--bg-cream);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s;
+  width: 100%;
+}
+
+.review-form input:focus,
+.review-form textarea:focus { border-color: var(--flame); }
+
+.review-form textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.review-form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* звёзды */
+.star-pick {
+  display: flex;
+  gap: 4px;
+}
+
+.star-pick button {
+  font-size: 1.5rem;
+  color: #ddd;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color .15s, transform .1s;
+  line-height: 1;
+}
+
+.star-pick button:hover,
+.star-pick button.active { color: var(--spice, #d9a441); }
+
+.star-pick button:active { transform: scale(1.2); }
+
+/* карточки отзывов */
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.review-card {
+  background: #fff;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review-card-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.review-stars { color: var(--spice, #d9a441); font-size: 0.9rem; letter-spacing: 2px; }
+
+.review-card-text {
+  font-size: 0.85rem;
+  color: rgba(42,29,20,.65);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.reviews-empty {
+  color: rgba(42,29,20,.4);
+  font-size: 0.9rem;
+}
+
+/* герой с фоновой картинкой */
+.hero {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+/* тёмный слой поверх фото чтобы текст читался */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 10, 5, .6);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 60px 0;
+  width: 100%;
 }
