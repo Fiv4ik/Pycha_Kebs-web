@@ -20,11 +20,17 @@
         <a href="#delivery">Доставка</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="topbar-right">
+        <button class="cart-btn" id="cart-toggle" aria-label="Корзина">
+          🛒
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
     <nav class="mobile-nav" id="mobile-nav">
       <a href="#menu">Меню</a>
@@ -45,7 +51,6 @@
     <section id="menu">
       <div class="container">
         <h2 class="mb-4">Меню</h2>
-
         <div class="scroll-wrapper">
           <button class="scroll-btn scroll-btn--prev" id="prev" aria-label="Назад">&#8592;</button>
           <button class="scroll-btn scroll-btn--next" id="next" aria-label="Вперёд">&#8594;</button>
@@ -57,7 +62,6 @@
     <section id="delivery">
       <div class="container">
         <h2>Доставка</h2>
-        <!-- TODO: карточки доставки -->
       </div>
     </section>
   </main>
@@ -77,6 +81,60 @@
       <span>© 2026 PychaKebs</span>
     </div>
   </footer>
+
+  <!-- корзина -->
+  <div class="overlay" id="overlay"></div>
+
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h2>Корзина</h2>
+      <button class="cart-close" id="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="cart-empty">Пока пусто</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        Итого: <span id="cart-total">0,00 zł</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkout-btn" disabled>Оплатить</button>
+    </div>
+  </aside>
+
+  <!-- модалка оформления -->
+  <div class="modal-wrap" id="order-modal">
+    <div class="modal-box" id="order-box">
+
+      <!-- форма -->
+      <div id="order-form-wrap">
+        <div class="modal-head">
+          <h2>Оформление заказа</h2>
+          <button class="cart-close" id="order-close">✕</button>
+        </div>
+        <div class="order-summary" id="order-summary"></div>
+        <form id="order-form">
+          <div class="field">
+            <label>Имя</label>
+            <input type="text" name="name" placeholder="Как вас зовут?" required>
+          </div>
+          <div class="field">
+            <label>Телефон</label>
+            <input type="tel" name="phone" placeholder="+48 000 000 000" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Подтвердить заказ</button>
+        </form>
+      </div>
+
+      <!-- успех -->
+      <div id="order-success" style="display:none;">
+        <div class="success-icon">✅</div>
+        <h2>Заказ принят!</h2>
+        <p>Мы свяжемся с вами в ближайшие несколько минут для подтверждения и оплаты.</p>
+        <button class="btn btn-primary btn-block" id="success-close">Хорошо</button>
+      </div>
+
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
